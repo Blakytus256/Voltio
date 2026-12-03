@@ -1,155 +1,549 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Voltio – Cargadores y gadgets</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Chakra+Petch:wght@400;600;700&family=Fraunces:wght@400;600;800&family=Rubik:wght@400;600;800&display=swap">
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#eef1f4;--surface:#fff;--ink:#14202b;--muted:#5b6b7a;--line:#d5dce3;--accent:#ff5a1f;--accent-ink:#fff;--ok:#1f8f5f;--low:#c77d00;--out:#b3382c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f161d;--surface:#18222c;--ink:#eaf0f5;--muted:#93a3b2;--line:#2a3745;--ok:#4cc790;--low:#f0b24a;--out:#ff7b6b}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f161d;--surface:#18222c;--ink:#eaf0f5;--muted:#93a3b2;--line:#2a3745;--ok:#4cc790;--low:#f0b24a;--out:#ff7b6b}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-:root[data-style="neon"]{color-scheme:dark;--bg:#07090f;--surface:#0f1420;--ink:#e6f1ff;--muted:#7f8fb0;--line:#1f2a44;--accent:#00e5c0;--accent-ink:#04110e;--ok:#00e5c0;--low:#ffd166;--out:#ff5d8f;--font:"Chakra Petch",system-ui,sans-serif;--radius:4px}
-:root[data-style="neon"] .card{box-shadow:0 0 0 1px var(--line),0 0 24px rgba(0,229,192,.1)}
-:root[data-style="editorial"]{color-scheme:light;--bg:#f7f7f5;--surface:#fff;--ink:#1a1a1a;--muted:#6b6b66;--line:#dcdcd6;--accent:#1a1a1a;--accent-ink:#fff;--ok:#2d6a4f;--low:#a05a00;--out:#9b2c2c;--font:"Fraunces",Georgia,serif;--radius:0px}
-:root[data-style="editorial"] .add,:root[data-style="editorial"] .chip,:root[data-style="editorial"] #cartBtn{border-radius:0}
-:root[data-style="retro"]{color-scheme:light;--bg:#fff1c9;--surface:#fffaf0;--ink:#2b1d3a;--muted:#6a5a7a;--line:#2b1d3a;--accent:#ff6b9d;--accent-ink:#2b1d3a;--ok:#1b7a4d;--low:#b25e00;--out:#c0283c;--font:"Rubik",system-ui,sans-serif;--radius:18px}
-:root[data-style="retro"] .card{border-width:2px;box-shadow:5px 5px 0 var(--ink)}
-:root[data-style="retro"] .add{border:2px solid var(--ink)}
-.style{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 12px}
-.hbar{display:flex;gap:10px;align-items:center}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font,"Bricolage Grotesque",system-ui,sans-serif);line-height:1.5}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(16px,4vw,48px)}
-.logo{font-weight:800;font-size:1.5rem;letter-spacing:-.03em}
-.logo span{color:var(--accent)}
-#cartBtn{font:inherit;font-weight:600;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.hero{padding:24px clamp(16px,4vw,48px) 8px;max-width:900px}
-.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1;letter-spacing:-.04em;margin:0 0 12px;font-weight:800}
-.hero p{color:var(--muted);margin:0;max-width:52ch;font-size:1.1rem}
-.tools{display:flex;flex-wrap:wrap;gap:10px;padding:20px clamp(16px,4vw,48px)}
-.chip,.tools input{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px}
-.chip{cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tools input{flex:1;min-width:180px}
-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding:0 clamp(16px,4vw,48px) 48px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius,14px);padding:18px;display:flex;flex-direction:column;gap:10px}
-.cat{font-size:.85rem;color:var(--muted)}
-.card h2{margin:0;font-size:1.15rem;line-height:1.2}
-.desc{margin:0;color:var(--muted);font-size:.95rem;flex:1}
-.stock{display:flex;align-items:baseline;gap:8px}
-.stock b{font-size:2.4rem;line-height:1;font-weight:800;letter-spacing:-.04em}
-.stock small{font-weight:600}
-.ok{color:var(--ok)}.low{color:var(--low)}.out{color:var(--out)}
-.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
-.bar i{display:block;height:100%;background:currentColor}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
-.price{font-weight:800;font-size:1.25rem}
-.add{font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
-.add:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
-.empty{grid-column:1/-1;color:var(--muted);padding:32px 0}
-aside{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--surface);border-left:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;gap:12px;z-index:20}
-aside.open{transform:none}
-aside h2{margin:0}
-#items{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px}
-.line{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px}
-.line button{font:inherit;border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;width:28px;height:28px;cursor:pointer}
-.total{font-weight:800;font-size:1.3rem;display:flex;justify-content:space-between}
-.close{align-self:flex-end;font:inherit;background:none;border:0;color:var(--muted);cursor:pointer}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
-#toast.show{opacity:1}
-@media (prefers-reduced-motion:reduce){aside{transition:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Voltio – Cargadores y gadgets</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Chakra+Petch:wght@400;600;700&family=Fraunces:wght@400;600;800&family=Rubik:wght@400;600;800&display=swap">
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #eef1f4;
+      --surface: #fff;
+      --ink: #14202b;
+      --muted: #5b6b7a;
+      --line: #d5dce3;
+      --accent: #ff5a1f;
+      --accent-ink: #fff;
+      --ok: #1f8f5f;
+      --low: #c77d00;
+      --out: #b3382c
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0f161d;
+        --surface: #18222c;
+        --ink: #eaf0f5;
+        --muted: #93a3b2;
+        --line: #2a3745;
+        --ok: #4cc790;
+        --low: #f0b24a;
+        --out: #ff7b6b
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f161d;
+      --surface: #18222c;
+      --ink: #eaf0f5;
+      --muted: #93a3b2;
+      --line: #2a3745;
+      --ok: #4cc790;
+      --low: #f0b24a;
+      --out: #ff7b6b
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    :root[data-style="neon"] {
+      color-scheme: dark;
+      --bg: #07090f;
+      --surface: #0f1420;
+      --ink: #e6f1ff;
+      --muted: #7f8fb0;
+      --line: #1f2a44;
+      --accent: #00e5c0;
+      --accent-ink: #04110e;
+      --ok: #00e5c0;
+      --low: #ffd166;
+      --out: #ff5d8f;
+      --font: "Chakra Petch", system-ui, sans-serif;
+      --radius: 4px
+    }
+
+    :root[data-style="neon"] .card {
+      box-shadow: 0 0 0 1px var(--line), 0 0 24px rgba(0, 229, 192, .1)
+    }
+
+    :root[data-style="editorial"] {
+      color-scheme: light;
+      --bg: #f7f7f5;
+      --surface: #fff;
+      --ink: #1a1a1a;
+      --muted: #6b6b66;
+      --line: #dcdcd6;
+      --accent: #1a1a1a;
+      --accent-ink: #fff;
+      --ok: #2d6a4f;
+      --low: #a05a00;
+      --out: #9b2c2c;
+      --font: "Fraunces", Georgia, serif;
+      --radius: 0px
+    }
+
+    :root[data-style="editorial"] .add,
+    :root[data-style="editorial"] .chip,
+    :root[data-style="editorial"] #cartBtn {
+      border-radius: 0
+    }
+
+    :root[data-style="retro"] {
+      color-scheme: light;
+      --bg: #fff1c9;
+      --surface: #fffaf0;
+      --ink: #2b1d3a;
+      --muted: #6a5a7a;
+      --line: #2b1d3a;
+      --accent: #ff6b9d;
+      --accent-ink: #2b1d3a;
+      --ok: #1b7a4d;
+      --low: #b25e00;
+      --out: #c0283c;
+      --font: "Rubik", system-ui, sans-serif;
+      --radius: 18px
+    }
+
+    :root[data-style="retro"] .card {
+      border-width: 2px;
+      box-shadow: 5px 5px 0 var(--ink)
+    }
+
+    :root[data-style="retro"] .add {
+      border: 2px solid var(--ink)
+    }
+
+    .style {
+      font: inherit;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 9px 12px
+    }
+
+    .hbar {
+      display: flex;
+      gap: 10px;
+      align-items: center
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font, "Bricolage Grotesque", system-ui, sans-serif);
+      line-height: 1.5
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px clamp(16px, 4vw, 48px)
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -.03em
+    }
+
+    .logo span {
+      color: var(--accent)
+    }
+
+    #cartBtn {
+      font: inherit;
+      font-weight: 600;
+      background: var(--ink);
+      color: var(--bg);
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 18px;
+      cursor: pointer
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px
+    }
+
+    .hero {
+      padding: 24px clamp(16px, 4vw, 48px) 8px;
+      max-width: 900px
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      line-height: 1;
+      letter-spacing: -.04em;
+      margin: 0 0 12px;
+      font-weight: 800
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin: 0;
+      max-width: 52ch;
+      font-size: 1.1rem
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 20px clamp(16px, 4vw, 48px)
+    }
+
+    .chip,
+    .tools input {
+      font: inherit;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 16px
+    }
+
+    .chip {
+      cursor: pointer
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink)
+    }
+
+    .tools input {
+      flex: 1;
+      min-width: 180px
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+      padding: 0 clamp(16px, 4vw, 48px) 48px
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius, 14px);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .cat {
+      font-size: .85rem;
+      color: var(--muted)
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.2
+    }
+
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: .95rem;
+      flex: 1
+    }
+
+    .stock {
+      display: flex;
+      align-items: baseline;
+      gap: 8px
+    }
+
+    .stock b {
+      font-size: 2.4rem;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -.04em
+    }
+
+    .stock small {
+      font-weight: 600
+    }
+
+    .ok {
+      color: var(--ok)
+    }
+
+    .low {
+      color: var(--low)
+    }
+
+    .out {
+      color: var(--out)
+    }
+
+    .bar {
+      height: 6px;
+      background: var(--line);
+      border-radius: 3px;
+      overflow: hidden
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: currentColor
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 1.25rem
+    }
+
+    .add {
+      font: inherit;
+      font-weight: 600;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      cursor: pointer
+    }
+
+    .add:disabled {
+      background: var(--line);
+      color: var(--muted);
+      cursor: not-allowed
+    }
+
+    .empty {
+      grid-column: 1/-1;
+      color: var(--muted);
+      padding: 32px 0
+    }
+
+    aside {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(380px, 100%);
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(100%);
+      transition: transform .25s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 20
+    }
+
+    aside.open {
+      transform: none
+    }
+
+    aside h2 {
+      margin: 0
+    }
+
+    #items {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px
+    }
+
+    .line button {
+      font: inherit;
+      border: 1px solid var(--line);
+      background: none;
+      color: var(--ink);
+      border-radius: 6px;
+      width: 28px;
+      height: 28px;
+      cursor: pointer
+    }
+
+    .total {
+      font-weight: 800;
+      font-size: 1.3rem;
+      display: flex;
+      justify-content: space-between
+    }
+
+    .close {
+      align-self: flex-end;
+      font: inherit;
+      background: none;
+      border: 0;
+      color: var(--muted);
+      cursor: pointer
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
+      z-index: 30
+    }
+
+    #toast.show {
+      opacity: 1
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      aside {
+        transition: none
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header>
-  <div class="logo">Volt<span>io</span></div>
-  <div class="hbar"><select id="style" class="style" aria-label="Estilo de la tienda"><option value="">Estilo: Voltio</option><option value="neon">Estilo: Neón</option><option value="editorial">Estilo: Editorial</option><option value="retro">Estilo: Retro</option></select><button id="cartBtn" aria-label="Abrir carrito">Carrito (<span id="count">0</span>)</button></div>
-</header>
-<section class="hero">
-  <h1>Cargadores y gadgets, con el stock a la vista.</h1>
-  <p>Lo que ves es lo que hay. Cada producto muestra cuántas unidades quedan, y el carrito no te deja pedir más de las disponibles.</p>
-</section>
-<div class="tools">
-  <div id="chips" style="display:contents"></div>
-  <input id="q" type="search" placeholder="Buscar producto" aria-label="Buscar producto">
-</div>
-<main id="grid"></main>
+  <header>
+    <div class="logo">Volt<span>io</span></div>
+    <div class="hbar"><select id="style" class="style" aria-label="Estilo de la tienda">
+        <option value="">Estilo: Voltio</option>
+        <option value="neon">Estilo: Neón</option>
+        <option value="editorial">Estilo: Editorial</option>
+        <option value="retro">Estilo: Retro</option>
+      </select><button id="cartBtn" aria-label="Abrir carrito">Carrito (<span id="count">0</span>)</button></div>
+  </header>
+  <section class="hero">
+    <h1>Cargadores y gadgets, con el stock a la vista.</h1>
+    <p>Lo que ves es lo que hay. Cada producto muestra cuántas unidades quedan, y el carrito no te deja pedir más de las
+      disponibles.</p>
+  </section>
+  <div class="tools">
+    <div id="chips" style="display:contents"></div>
+    <input id="q" type="search" placeholder="Buscar producto" aria-label="Buscar producto">
+  </div>
+  <main id="grid"></main>
 
-<aside id="cart" aria-label="Carrito">
-  <button class="close" id="closeCart">Cerrar</button>
-  <h2>Tu carrito</h2>
-  <div id="items"></div>
-  <div class="total"><span>Total</span><span id="total">$0.00</span></div>
-  <button class="add" id="checkout">Finalizar compra</button>
-</aside>
-<div id="toast" role="status"></div>
+  <aside id="cart" aria-label="Carrito">
+    <button class="close" id="closeCart">Cerrar</button>
+    <h2>Tu carrito</h2>
+    <div id="items"></div>
+    <div class="total"><span>Total</span><span id="total">$0.00</span></div>
+    <button class="add" id="checkout">Finalizar compra</button>
+  </aside>
+  <div id="toast" role="status"></div>
 
-<script>
-// Edita esta lista: nombre, categoría, precio, stock actual y stock máximo (para la barra).
-var products=[
- {n:"Cargador USB-C 65W GaN",c:"Cargadores",p:39.9,s:24,m:40,d:"Carga laptop y celular a la vez."},
- {n:"Cargador de pared 20W",c:"Cargadores",p:15.5,s:4,m:40,d:"Compacto, ideal para el día a día."},
- {n:"Cargador inalámbrico 15W",c:"Cargadores",p:29,s:0,m:30,d:"Base plana con luz LED suave."},
- {n:"Power bank 20 000 mAh",c:"Baterías",p:45,s:12,m:30,d:"Dos puertos USB-C y uno USB-A."},
- {n:"Power bank magnético 10 000",c:"Baterías",p:49.5,s:3,m:20,d:"Se pega a la parte trasera del celular."},
- {n:"Cable USB-C a USB-C 2 m",c:"Cables",p:9.9,s:60,m:80,d:"Trenzado, soporta 100W."},
- {n:"Cable Lightning 1 m",c:"Cables",p:11.9,s:18,m:50,d:"Certificado, carga rápida."},
- {n:"Audífonos Bluetooth 5.3",c:"Audio",p:59,s:9,m:25,d:"Cancelación de ruido y estuche de carga."},
- {n:"Parlante portátil resistente al agua",c:"Audio",p:42,s:0,m:20,d:"12 horas de batería."},
- {n:"Soporte de celular para auto",c:"Accesorios",p:14,s:31,m:40,d:"Se fija a la rejilla de ventilación."},
- {n:"Hub USB-C 7 en 1",c:"Accesorios",p:55,s:6,m:20,d:"HDMI 4K, lector SD y 3 USB."},
- {n:"Mouse inalámbrico silencioso",c:"Accesorios",p:19.9,s:15,m:30,d:"Receptor USB y batería de 12 meses."}
-];
-var cat="Todos",cart={},fmt=function(v){return "$"+v.toFixed(2)};
-var $=function(i){return document.getElementById(i)};
-function stockInfo(x){return x.s===0?["out","Agotado"]:x.s<=5?["low","Quedan pocas"]:["ok","En stock"]}
-function avail(i){return products[i].s-(cart[i]||0)}
-function toast(t){var e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("show")},1800)}
-function chips(){
-  var cats=["Todos"].concat(products.map(function(x){return x.c}).filter(function(v,i,a){return a.indexOf(v)===i}));
-  $("chips").innerHTML=cats.map(function(c){return '<button class="chip" aria-pressed="'+(c===cat)+'" data-c="'+c+'">'+c+'</button>'}).join("");
-}
-function render(){
-  var q=$("q").value.toLowerCase(),h="";
-  products.forEach(function(x,i){
-    if((cat!=="Todos"&&x.c!==cat)||x.n.toLowerCase().indexOf(q)<0)return;
-    var a=avail(i),st=stockInfo({s:a}),w=Math.min(100,Math.round(a/x.m*100));
-    h+='<article class="card"><span class="cat">'+x.c+'</span><h2>'+x.n+'</h2><p class="desc">'+x.d+'</p>'+
-    '<div class="stock '+st[0]+'"><b>'+a+'</b><small>'+(a===1?"unidad":"unidades")+' · '+st[1]+'</small></div>'+
-    '<div class="bar '+st[0]+'"><i style="width:'+w+'%"></i></div>'+
-    '<div class="row"><span class="price">'+fmt(x.p)+'</span><button class="add" data-i="'+i+'"'+(a<1?" disabled":"")+'>'+(a<1?"Agotado":"Agregar")+'</button></div></article>';
-  });
-  $("grid").innerHTML=h||'<p class="empty">No hay productos con ese filtro. Prueba otra categoría o borra la búsqueda.</p>';
-}
-function renderCart(){
-  var ids=Object.keys(cart),n=0,t=0,h="";
-  ids.forEach(function(i){var x=products[i],k=cart[i];n+=k;t+=k*x.p;
-    h+='<div class="line"><div><b>'+x.n+'</b><br><small>'+fmt(x.p)+' c/u</small></div><div><button data-m="'+i+'" aria-label="Quitar uno">−</button> '+k+' <button data-p="'+i+'" aria-label="Agregar uno">+</button></div></div>'});
-  $("items").innerHTML=h||'<p class="empty">Tu carrito está vacío. Agrega un producto para empezar.</p>';
-  $("count").textContent=n;$("total").textContent=fmt(t);$("checkout").disabled=!n;
-}
-function add(i){if(avail(i)<1){toast("No hay más unidades disponibles");return}cart[i]=(cart[i]||0)+1;render();renderCart()}
-document.addEventListener("click",function(e){
-  var t=e.target;
-  if(t.dataset.c){cat=t.dataset.c;chips();render()}
-  if(t.dataset.i){add(+t.dataset.i);toast("Agregado al carrito")}
-  if(t.dataset.p)add(+t.dataset.p);
-  if(t.dataset.m){var i=t.dataset.m;cart[i]--;if(cart[i]<1)delete cart[i];render();renderCart()}
-});
-$("q").addEventListener("input",render);
-$("cartBtn").onclick=function(){$("cart").classList.add("open")};
-$("closeCart").onclick=function(){$("cart").classList.remove("open")};
-$("checkout").onclick=function(){
-  Object.keys(cart).forEach(function(i){products[i].s-=cart[i]});
-  cart={};render();renderCart();$("cart").classList.remove("open");toast("Compra registrada. Stock actualizado");
-};
-$("style").onchange=function(){var r=document.documentElement,v=this.value;
-  if(v){r.dataset.style=v;r.dataset.theme=v==="neon"?"dark":"light"}else{delete r.dataset.style;delete r.dataset.theme}};
-chips();render();renderCart();
-</script>
+  <script>
+    // Edita esta lista: nombre, categoría, precio, stock actual y stock máximo (para la barra).
+    var products = [
+      { n: "Cargador USB-C 65W GaN", c: "Cargadores", p: 39.9, s: 24, m: 40, d: "Carga laptop y celular a la vez." },
+      { n: "Cargador de pared 20W", c: "Cargadores", p: 15.5, s: 4, m: 40, d: "Compacto, ideal para el día a día." },
+      { n: "Cargador inalámbrico 15W", c: "Cargadores", p: 29, s: 0, m: 30, d: "Base plana con luz LED suave." },
+      { n: "Power bank 20 000 mAh", c: "Baterías", p: 45, s: 12, m: 30, d: "Dos puertos USB-C y uno USB-A." },
+      { n: "Power bank magnético 10 000", c: "Baterías", p: 49.5, s: 3, m: 20, d: "Se pega a la parte trasera del celular." },
+      { n: "Cable USB-C a USB-C 2 m", c: "Cables", p: 9.9, s: 60, m: 80, d: "Trenzado, soporta 100W." },
+      { n: "Cable Lightning 1 m", c: "Cables", p: 11.9, s: 18, m: 50, d: "Certificado, carga rápida." },
+      { n: "Audífonos Bluetooth 5.3", c: "Audio", p: 59, s: 9, m: 25, d: "Cancelación de ruido y estuche de carga." },
+      { n: "Parlante portátil resistente al agua", c: "Audio", p: 42, s: 0, m: 20, d: "12 horas de batería." },
+      { n: "Soporte de celular para auto", c: "Accesorios", p: 14, s: 31, m: 40, d: "Se fija a la rejilla de ventilación." },
+      { n: "Hub USB-C 7 en 1", c: "Accesorios", p: 55, s: 6, m: 20, d: "HDMI 4K, lector SD y 3 USB." },
+      { n: "Mouse inalámbrico silencioso", c: "Accesorios", p: 19.9, s: 15, m: 30, d: "Receptor USB y batería de 12 meses." }
+    ];
+    var cat = "Todos", cart = {}, fmt = function (v) { return "$" + v.toFixed(2) };
+    var $ = function (i) { return document.getElementById(i) };
+    function stockInfo(x) { return x.s === 0 ? ["out", "Agotado"] : x.s <= 5 ? ["low", "Quedan pocas"] : ["ok", "En stock"] }
+    function avail(i) { return products[i].s - (cart[i] || 0) }
+    function toast(t) { var e = $("toast"); e.textContent = t; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove("show") }, 1800) }
+    function chips() {
+      var cats = ["Todos"].concat(products.map(function (x) { return x.c }).filter(function (v, i, a) { return a.indexOf(v) === i }));
+      $("chips").innerHTML = cats.map(function (c) { return '<button class="chip" aria-pressed="' + (c === cat) + '" data-c="' + c + '">' + c + '</button>' }).join("");
+    }
+    function render() {
+      var q = $("q").value.toLowerCase(), h = "";
+      products.forEach(function (x, i) {
+        if ((cat !== "Todos" && x.c !== cat) || x.n.toLowerCase().indexOf(q) < 0) return;
+        var a = avail(i), st = stockInfo({ s: a }), w = Math.min(100, Math.round(a / x.m * 100));
+        h += '<article class="card"><span class="cat">' + x.c + '</span><h2>' + x.n + '</h2><p class="desc">' + x.d + '</p>' +
+          '<div class="stock ' + st[0] + '"><b>' + a + '</b><small>' + (a === 1 ? "unidad" : "unidades") + ' · ' + st[1] + '</small></div>' +
+          '<div class="bar ' + st[0] + '"><i style="width:' + w + '%"></i></div>' +
+          '<div class="row"><span class="price">' + fmt(x.p) + '</span><button class="add" data-i="' + i + '"' + (a < 1 ? " disabled" : "") + '>' + (a < 1 ? "Agotado" : "Agregar") + '</button></div></article>';
+      });
+      $("grid").innerHTML = h || '<p class="empty">No hay productos con ese filtro. Prueba otra categoría o borra la búsqueda.</p>';
+    }
+    function renderCart() {
+      var ids = Object.keys(cart), n = 0, t = 0, h = "";
+      ids.forEach(function (i) {
+        var x = products[i], k = cart[i]; n += k; t += k * x.p;
+        h += '<div class="line"><div><b>' + x.n + '</b><br><small>' + fmt(x.p) + ' c/u</small></div><div><button data-m="' + i + '" aria-label="Quitar uno">−</button> ' + k + ' <button data-p="' + i + '" aria-label="Agregar uno">+</button></div></div>'
+      });
+      $("items").innerHTML = h || '<p class="empty">Tu carrito está vacío. Agrega un producto para empezar.</p>';
+      $("count").textContent = n; $("total").textContent = fmt(t); $("checkout").disabled = !n;
+    }
+    function add(i) { if (avail(i) < 1) { toast("No hay más unidades disponibles"); return } cart[i] = (cart[i] || 0) + 1; render(); renderCart() }
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.dataset.c) { cat = t.dataset.c; chips(); render() }
+      if (t.dataset.i) { add(+t.dataset.i); toast("Agregado al carrito") }
+      if (t.dataset.p) add(+t.dataset.p);
+      if (t.dataset.m) { var i = t.dataset.m; cart[i]--; if (cart[i] < 1) delete cart[i]; render(); renderCart() }
+    });
+    $("q").addEventListener("input", render);
+    $("cartBtn").onclick = function () { $("cart").classList.add("open") };
+    $("closeCart").onclick = function () { $("cart").classList.remove("open") };
+    $("checkout").onclick = function () {
+      Object.keys(cart).forEach(function (i) { products[i].s -= cart[i] });
+      cart = {}; render(); renderCart(); $("cart").classList.remove("open"); toast("Compra registrada. Stock actualizado");
+    };
+    $("style").onchange = function () {
+      var r = document.documentElement, v = this.value;
+      if (v) { r.dataset.style = v; r.dataset.theme = v === "neon" ? "dark" : "light" } else { delete r.dataset.style; delete r.dataset.theme }
+    };
+    chips(); render(); renderCart();
+  </script>
 </body>
+
 </html>
